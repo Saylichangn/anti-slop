@@ -135,3 +135,18 @@ push and pull request.
 ## License
 
 [MIT](LICENSE) © 2026 Sayli Changan. Human controls the design. AI executes it.
+
+## Contributing
+
+Contributions are welcome — especially new themes, palettes and typeface entries in
+`src/lib/design-system/`.
+
+1. Fork the repo and branch from `main`.
+2. Install dependencies with `bun install`.
+3. Make your change, keeping the spec engine (`src/lib/design-system/`) framework-light:
+   no React in the core.
+4. Run `bun test` and `bun run build` — both must pass.
+5. Open a pull request describing the design decision, not just the code change.
+
+If you are adding a theme or palette, include a short note on when it should be chosen
+over the existing ones; Anti-Slop is allergic to options that mean the same thing.
