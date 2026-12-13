@@ -21,6 +21,7 @@
   <img src="https://img.shields.io/badge/Bun-1.4-fbbf24?logo=bun&logoColor=black" alt="Bun 1.4">
   <img src="https://img.shields.io/badge/version-1.0.0-3b62ff" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+  <img src="https://github.com/Saylichangn/anti-slop/actions/workflows/ci.yml/badge.svg" alt="CI">
 </p>
 
 ---
@@ -53,7 +54,7 @@ spec file — so what you see is literally what gets handed over.
 | 03 · Shape | Pages, sections, order. Add, hide, reorder, edit the copy. |
 | 04 · Hand over | One summary line, the selected options, and a brief your coding agent can follow. |
 
-By the numbers: **25 themes · 40 palettes · 173 typefaces · 16 patterns · 6 textures**.
+By the numbers: **27 themes · 40 palettes · 173 typefaces · 16 patterns · 6 textures**.
 
 ## Quick start
 
@@ -91,6 +92,8 @@ cp .env.example .env.local
 | `bun run build` | Production build |
 | `bun run start` | Serve the production build |
 | `bun test` | Run the unit test suite |
+| `bun test --watch` | Run the tests in watch mode |
+| `bun run typecheck` | Type-check with `tsc --noEmit` |
 
 ## How it works
 
@@ -122,9 +125,9 @@ the checks, and `handoff.ts` formats the summary line, option chips and brief.
 bun test
 ```
 
-The suite covers spec defaults, surfaces, snapping, placement, shapes and the import
-pipeline. CI (`.github/workflows/ci.yml`) runs the tests and a production build on every
-push and pull request.
+The suite covers 56 unit tests across spec defaults, surfaces, snapping, placement, shapes
+and the import pipeline. CI (`.github/workflows/ci.yml`) runs the type-check, the tests and a
+production build on every push and pull request.
 
 ## Stack
 
@@ -132,21 +135,23 @@ push and pull request.
 - **Bun** for package management, scripts and tests
 - Optional **Anthropic** API for spec-driven generation
 
-## License
-
-[MIT](LICENSE) © 2026 Sayli Changan. Human controls the design. AI executes it.
-
 ## Contributing
 
 Contributions are welcome — especially new themes, palettes and typeface entries in
-`src/lib/design-system/`.
+`src/lib/design-system/`. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, architecture
+rules, commit style and the pull request checklist.
 
-1. Fork the repo and branch from `main`.
-2. Install dependencies with `bun install`.
-3. Make your change, keeping the spec engine (`src/lib/design-system/`) framework-light:
-   no React in the core.
-4. Run `bun test` and `bun run build` — both must pass.
-5. Open a pull request describing the design decision, not just the code change.
+New options must be distinct from the ones already there: Anti-Slop is allergic to choices
+that mean the same thing.
 
-If you are adding a theme or palette, include a short note on when it should be chosen
-over the existing ones; Anti-Slop is allergic to options that mean the same thing.
+## Community
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+- [Open an issue](https://github.com/Saylichangn/anti-slop/issues)
+
+## License
+
+[MIT](LICENSE) © 2026 Sayli Changan. Human controls the design. AI executes it.

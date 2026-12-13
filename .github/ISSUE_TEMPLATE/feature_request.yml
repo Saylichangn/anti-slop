@@ -1,0 +1,80 @@
+name: Feature request
+description: Propose a new theme, check, control or workflow for the studio.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anti-Slop rejects options that mean the same thing as an existing one. Start with the
+        design decision that is currently missing, not with the code that would implement it.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this?
+      options:
+        - Theme, palette or typeface
+        - New studio control
+        - New design check
+        - Import (URL or ZIP)
+        - Handoff / specification
+        - Optional AI generation
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the design decision a person cannot currently make.
+      placeholder: Today I cannot express ... without ..., so the result looks like ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the studio offer, and how should it appear as a token in the spec?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing themes, palettes or controls you tried, and why they were not enough.
+    validations:
+      required: false
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups or references
+      description: Drag images here, or link to an example that gets the decision right.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Rough scope
+      options:
+        - Small — one file or one option
+        - Medium — one area of the studio
+        - Large — multiple areas or a new workflow
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find a duplicate.
+          required: true
+        - label: This option is meaningfully different from what Anti-Slop already offers.
+          required: true
