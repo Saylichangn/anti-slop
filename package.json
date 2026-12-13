@@ -2,11 +2,39 @@
   "name": "anti-slop",
   "version": "1.0.0",
   "private": true,
+  "description": "A design studio for people who refuse generic AI websites. Choose the tokens, preview the truth, and hand a typed specification to your coding agent.",
+  "author": "Sayli Changan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saylichangn/anti-slop.git"
+  },
+  "homepage": "https://github.com/Saylichangn/anti-slop#readme",
+  "bugs": {
+    "url": "https://github.com/Saylichangn/anti-slop/issues"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "nextjs",
+    "react",
+    "typescript",
+    "bun",
+    "ai-agents",
+    "web-design",
+    "anti-slop"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "test": "bun test"
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^15.1.0",
