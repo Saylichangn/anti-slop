@@ -1,0 +1,94 @@
+name: Bug report
+description: Something in the studio renders, imports or checks incorrectly.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search the existing issues first, and
+        include enough detail for someone else to reproduce the problem.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Anti-Slop is affected?
+      options:
+        - Landing page
+        - Studio controls
+        - Canvas preview
+        - Design checks
+        - Import (URL or ZIP)
+        - Handoff / specification
+        - Optional AI generation
+        - Tests, CI or tooling
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+      placeholder: I selected the "..." theme and the preview showed ...; I expected ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest set of steps that triggers the bug.
+      placeholder: |
+        1. Open the studio
+        2. Choose ...
+        3. Click ...
+        4. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Drag images here. A screenshot of the canvas and the controls helps a lot.
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, operating system, Bun or Node version, and whether you run a local build or a deployment.
+      placeholder: Firefox 142 on Windows 11, Bun 1.4.5, local development
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Console errors, network responses, the exported spec, or anything else that might help.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find a duplicate.
+          required: true
+        - label: I reproduced the problem on the latest `main` (or the current deployment).
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
